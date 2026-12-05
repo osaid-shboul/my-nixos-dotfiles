@@ -74,6 +74,9 @@
   # ============================================================================
   services.printing.enable = true;
   services.ollama.enable = true;
+  services.udisks2.enable = true;
+  services.gvfs.enable = true;
+
 
   security.rtkit.enable = true;
   services.pipewire = {
@@ -83,7 +86,11 @@
     pulse.enable = true;
     jack.enable = true;
   };
-
+  services.mysql = {
+    enable = true;
+    package = pkgs.mysql80;
+  };
+	
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
@@ -105,7 +112,7 @@
   users.users.osaid = {
     isNormalUser = true;
     description = "osaid";
-    extraGroups = [ "networkmanager" "wheel" "docker" "video" "audio" ];
+    extraGroups = [ "networkmanager" "wheel" "docker" "video" "audio" "cdrom" ];
     shell = pkgs.zsh;
     packages = with pkgs; [ kdePackages.kate ];
   };
@@ -142,6 +149,9 @@
     papirus-icon-theme
     glib
    
+
+    libdvdcss
+    xfce.xfburn
     wezterm
   ];
 
